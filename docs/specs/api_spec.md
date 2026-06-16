@@ -16,6 +16,12 @@ http://localhost:8000
 {
   "status": "ok",
   "api_ready": true,
+  "llm_ready": true,
+  "embedding_ready": true,
+  "llm_provider": "DeepSeek official API",
+  "llm_model": "deepseek-v4-flash",
+  "embedding_provider": "SiliconFlow",
+  "embedding_model": "BAAI/bge-m3",
   "milvus_ready": true,
   "milvus_connected": true,
   "milvus_database": "military_rag",
@@ -236,4 +242,4 @@ files: File[]
 
 - `400`: 上传文件格式不支持或请求参数错误。
 - `404`: 会话不存在。
-- `503`: SiliconFlow、Milvus 或 Neo4j 等外部服务不可用。
+- `503`: DeepSeek、SiliconFlow Embedding、Milvus 或 Neo4j 等外部服务不可用。

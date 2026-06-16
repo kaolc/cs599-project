@@ -11,7 +11,7 @@
 ## 技术栈
 
 - AI IDE: Trae CN / Codex 辅助开发
-- LLM: SiliconFlow 上的 DeepSeek 模型
+- LLM: DeepSeek 官方 API
 - Embedding: SiliconFlow Embedding 模型
 - Agent 框架: LangGraph
 - 后端: FastAPI
@@ -70,10 +70,15 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-编辑 `.env`，填写 `SILICONFLOW_API_KEY` 和 Neo4j 密码。模型名默认如下，可按硅基流动控制台实际可用模型调整：
+编辑 `.env`，填写 `DEEPSEEK_API_KEY`、`SILICONFLOW_API_KEY` 和 Neo4j 密码。DeepSeek 官方 API 用于大语言模型生成，SiliconFlow 用于 Embedding：
 
 ```env
-SILICONFLOW_LLM_MODEL=deepseek-ai/DeepSeek-V3
+DEEPSEEK_API_KEY=replace-with-your-deepseek-api-key
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+DEEPSEEK_LLM_MODEL=deepseek-v4-flash
+
+SILICONFLOW_API_KEY=replace-with-your-siliconflow-api-key
+SILICONFLOW_BASE_URL=https://api.siliconflow.cn/v1
 SILICONFLOW_EMBEDDING_MODEL=BAAI/bge-m3
 MILVUS_URI=http://localhost:19530
 MILVUS_DATABASE=military_rag

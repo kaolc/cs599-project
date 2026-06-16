@@ -36,7 +36,7 @@
 
 ## 四、关键实现与代码展示
 
-- SiliconFlow OpenAI-compatible API 调用：`src/backend/core/siliconflow_client.py`
+- DeepSeek 官方 OpenAI-compatible Chat API 与 SiliconFlow Embedding 调用：`src/backend/core/siliconflow_client.py`
 - LangGraph 状态图：`src/backend/services/rag_graph.py`
 - Milvus 向量索引：`src/backend/core/milvus_store.py`
 - Neo4j schema-aware 图谱检索：`src/backend/core/neo4j_client.py`、`src/backend/core/kg_schema.py`

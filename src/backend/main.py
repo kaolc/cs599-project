@@ -67,6 +67,12 @@ async def health() -> HealthResponse:
     return HealthResponse(
         status="ok",
         api_ready=settings.api_ready,
+        llm_ready=settings.llm_ready,
+        embedding_ready=settings.embedding_ready,
+        llm_provider="DeepSeek official API",
+        llm_model=settings.llm_model,
+        embedding_provider="SiliconFlow",
+        embedding_model=settings.embedding_model,
         milvus_ready=settings.milvus_ready,
         milvus_connected=milvus_connected,
         milvus_database=settings.milvus_database,

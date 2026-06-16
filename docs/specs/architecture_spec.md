@@ -5,7 +5,7 @@
 | 模块 | 路径 | 职责 |
 | --- | --- | --- |
 | API 层 | `src/backend/main.py` | 提供健康检查、上传、入库、问答、历史对话接口 |
-| 模型客户端 | `src/backend/core/siliconflow_client.py` | 调用 SiliconFlow Chat 和 Embedding API |
+| 模型客户端 | `src/backend/core/siliconflow_client.py` | 调用 DeepSeek 官方 Chat API 和 SiliconFlow Embedding API |
 | 文档处理 | `src/backend/services/document_loader.py` | 读取数据集、文本切分 |
 | 向量索引 | `src/backend/core/milvus_store.py` | 写入 Milvus，执行文档向量相似度检索 |
 | 图谱检索 | `src/backend/core/neo4j_client.py` | 从 Neo4j 检索实体关系和路径证据 |

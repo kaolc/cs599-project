@@ -34,7 +34,7 @@
 
 - FastAPI 后端
 - React 前端
-- SiliconFlow DeepSeek 聊天模型
+- DeepSeek 官方聊天模型
 - SiliconFlow Embedding 模型
 - Milvus 文档向量索引
 - Neo4j 图谱路径检索

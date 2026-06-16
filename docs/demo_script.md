@@ -26,7 +26,7 @@ npm run dev
 http://localhost:5173
 ```
 
-5. 检查状态栏中 API、SiliconFlow、Milvus、Collection、Neo4j 均为“正常”。
+5. 检查状态栏中 API、DeepSeek LLM、Embedding、Milvus、Collection、Neo4j 均为“正常”。
 
 ## 5 分钟流程
 

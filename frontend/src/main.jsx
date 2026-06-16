@@ -41,6 +41,8 @@ function App() {
       setHealth({
         status: "offline",
         api_ready: false,
+        llm_ready: false,
+        embedding_ready: false,
         milvus_connected: false,
         milvus_collection_exists: false,
         neo4j_connected: false
@@ -272,7 +274,8 @@ function App() {
         <section className="status">
           <h2>系统状态</h2>
           <Status label="API" ok={health?.status === "ok"} />
-          <Status label="SiliconFlow" ok={health?.api_ready} />
+          <Status label="DeepSeek LLM" ok={health?.llm_ready} />
+          <Status label="Embedding" ok={health?.embedding_ready} />
           <Status label="Milvus" ok={health?.milvus_connected} />
           <Status label="Collection" ok={health?.milvus_collection_exists} />
           <Status label="Neo4j" ok={health?.neo4j_connected} />

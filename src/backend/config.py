@@ -20,9 +20,11 @@ def _path_from_env(name: str, default: str) -> Path:
 @dataclass(frozen=True)
 class Settings:
     app_env: str = os.getenv("APP_ENV", "dev")
+    deepseek_api_key: str = os.getenv("DEEPSEEK_API_KEY", "")
+    deepseek_base_url: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+    llm_model: str = os.getenv("DEEPSEEK_LLM_MODEL", "deepseek-v4-flash")
     siliconflow_api_key: str = os.getenv("SILICONFLOW_API_KEY", "")
     siliconflow_base_url: str = os.getenv("SILICONFLOW_BASE_URL", "https://api.siliconflow.cn/v1")
-    llm_model: str = os.getenv("SILICONFLOW_LLM_MODEL", "deepseek-ai/DeepSeek-V3")
     embedding_model: str = os.getenv("SILICONFLOW_EMBEDDING_MODEL", "BAAI/bge-m3")
     data_raw_dir: Path = _path_from_env("DATA_RAW_DIR", "data/raw")
     vector_store_path: Path = _path_from_env("VECTOR_STORE_PATH", "data/index/military_rag_store.json")
@@ -42,7 +44,18 @@ class Settings:
 
     @property
     def api_ready(self) -> bool:
-        return bool(self.siliconflow_api_key and self.siliconflow_api_key != "replace-with-your-api-key")
+        return self.llm_ready and self.embedding_ready
+
+    @property
+    def llm_ready(self) -> bool:
+        return bool(self.deepseek_api_key and self.deepseek_api_key != "replace-with-your-deepseek-api-key")
+
+    @property
+    def embedding_ready(self) -> bool:
+        return bool(
+            self.siliconflow_api_key
+            and self.siliconflow_api_key not in {"replace-with-your-api-key", "replace-with-your-siliconflow-api-key"}
+        )
 
     @property
     def milvus_ready(self) -> bool:

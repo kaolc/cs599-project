@@ -91,6 +91,12 @@ class UploadResponse(BaseModel):
 class HealthResponse(BaseModel):
     status: str
     api_ready: bool
+    llm_ready: bool
+    embedding_ready: bool
+    llm_provider: str
+    llm_model: str
+    embedding_provider: str
+    embedding_model: str
     milvus_ready: bool
     milvus_connected: bool
     milvus_database: str
