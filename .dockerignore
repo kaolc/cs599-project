@@ -1,0 +1,13 @@
+.env
+.git
+.npm-cache
+.pytest_cache
+__pycache__/
+*.py[cod]
+src/frontend/node_modules/
+src/frontend/dist/
+src/scripts/__pycache__/
+src/tests/__pycache__/
+src/backend/**/__pycache__/
+data/memory/*.json
+*.log

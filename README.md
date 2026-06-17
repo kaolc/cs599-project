@@ -43,16 +43,18 @@ cs599-project/
 │   ├── eval/                # Benchmark 问题集
 │   └── memory/              # 本地历史会话记录，已被 .gitignore 排除
 ├── docs/
-│   ├── architecture.md      # 架构说明
-│   ├── data_format.md       # 数据格式与入库说明
-│   ├── evaluation.md        # 测试与评估说明
-│   ├── demo_script.md       # Demo 演示脚本
-│   └── specs/               # SDD 规格文档
-├── frontend/                # React 前端
-├── scripts/                 # 连接检查与评估脚本
-├── src/backend/             # FastAPI 与 Agentic RAG 后端
-├── tests/                   # 单元测试
+│   ├── CS599_大作业报告.pdf   # 最终提交报告
+│   ├── CS599_大作业报告_完善版.pdf
+│   └── architecture.md      # 架构说明
+├── src/
+│   ├── backend/             # FastAPI 与 Agentic RAG 后端
+│   ├── frontend/            # React 前端
+│   ├── scripts/             # 连接检查与评估脚本
+│   └── tests/               # 单元测试
 ├── requirements.txt
+├── README.md
+├── .gitignore
+├── LICENSE
 └── docker-compose.yml
 ```
 
@@ -95,7 +97,7 @@ NEO4J_PASSWORD=your-password
 4. 检查 Milvus 和 Neo4j 连接。
 
 ```bash
-python scripts/check_connections.py
+python src/scripts/check_connections.py
 ```
 
 5. 启动后端。
@@ -107,7 +109,7 @@ uvicorn src.backend.main:app --reload --host 0.0.0.0 --port 8000
 6. 启动前端。
 
 ```bash
-cd frontend
+cd src/frontend
 npm install
 npm run dev
 ```
@@ -125,17 +127,17 @@ npm run dev
 - `GET /api/conversations/{conversation_id}`: 读取历史对话详情
 - `DELETE /api/conversations/{conversation_id}`: 删除历史对话
 
-完整接口规格见 `docs/specs/api_spec.md`。
+完整接口规格、Specs 文档、架构设计与测试评估见 `docs/CS599_大作业报告.pdf`。
 
 ## 测试与评估
 
 ```bash
-pytest -q
-python scripts/check_connections.py
-python scripts/evaluate.py --file data/eval/benchmark.jsonl --api http://localhost:8000
+pytest -q src/tests
+python src/scripts/check_connections.py
+python src/scripts/evaluate.py --file data/eval/benchmark.jsonl --api http://localhost:8000
 ```
 
-评估说明见 `docs/evaluation.md`。当前本地 Milvus collection `military_chunks` 已入库 912 个文本 chunk，Neo4j 已连接军事知识图谱标签：`Entity`、`MilitaryFacility`、`Organization`、`WeaponEquipment`。
+测试与评估说明见 `docs/CS599_大作业报告.pdf`。当前本地 Milvus collection `military_chunks` 已入库 912 个文本 chunk，Neo4j 已连接军事知识图谱标签：`Entity`、`MilitaryFacility`、`Organization`、`WeaponEquipment`。
 
 当前 benchmark 本地运行结果为 `10/10`，逐题结果保存在 `data/eval/results.jsonl`。
 
@@ -147,7 +149,7 @@ python scripts/evaluate.py --file data/eval/benchmark.jsonl --api http://localho
 - [x] PDF 数据集读取与 Milvus 入库
 - [x] React 前端、知识库上传、历史对话管理
 - [x] Benchmark、自动评估脚本与单元测试
-- [ ] `docs/CS599_大作业报告.pdf`
+- [x] `docs/CS599_大作业报告.pdf`
 
 ## 学术与安全说明
 

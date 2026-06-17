@@ -11,7 +11,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = PROJECT_ROOT / "docs" / "CS599_大作业报告.docx"
 
 
@@ -448,7 +448,7 @@ def build_document() -> None:
     doc.add_heading("4.6 前端交互实现", level=2)
     add_para(
         doc,
-        "前端位于 frontend/src/main.jsx 和 frontend/src/styles.css。页面采用浅蓝军事数据中心风格，左侧包含新建对话、上传知识库、重建索引、刷新状态和历史对话列表；右侧为问答区，展示用户与助手头像、RAG 路由、流程、文档证据和可折叠图谱证据。",
+        "前端位于 src/frontend/src/main.jsx 和 src/frontend/src/styles.css。页面采用浅蓝军事数据中心风格，左侧包含新建对话、上传知识库、重建索引、刷新状态和历史对话列表；右侧为问答区，展示用户与助手头像、RAG 路由、流程、文档证据和可折叠图谱证据。",
     )
     add_screenshot_placeholder(doc, "图谱证据展开效果：展示 KG 路径、实体和关系。")
 
@@ -456,7 +456,7 @@ def build_document() -> None:
     doc.add_heading("五、测试与评估", level=1)
     doc.add_heading("5.1 自动化测试", level=2)
     add_para(doc, "项目提供 pytest 单元测试，当前本地运行结果为 6 passed。测试覆盖文本切分、中文关键词处理、会话记忆和安全拒答。")
-    add_code_block(doc, "pytest -q\n\n......                                                                   [100%]\n6 passed in 0.25s")
+    add_code_block(doc, "pytest -q src/tests\n\n......                                                                   [100%]\n6 passed in 0.25s")
     doc.add_heading("5.2 连接与数据检查", level=2)
     add_table(
         doc,
