@@ -44,7 +44,6 @@ cs599-project/
 │   └── memory/              # 本地历史会话记录，已被 .gitignore 排除
 ├── docs/
 │   ├── CS599_大作业报告.pdf   # 最终提交报告
-│   ├── CS599_大作业报告_完善版.pdf
 │   └── architecture.md      # 架构说明
 ├── src/
 │   ├── backend/             # FastAPI 与 Agentic RAG 后端
@@ -144,6 +143,8 @@ python src/scripts/evaluate.py --file data/eval/benchmark.jsonl --api http://loc
 ## 项目状态
 
 - [x] Proposal
+- [x] MVP
+- [x] Final
 - [x] SDD 规格文档：Product Spec / Architecture Spec / API Spec
 - [x] Milvus + Neo4j 多重 Agentic RAG 核心闭环
 - [x] PDF 数据集读取与 Milvus 入库
